@@ -5,6 +5,8 @@
 
 using System;
 using System.Drawing;
+using System.IO;
+using System.Media;
 using System.Drawing.Drawing2D;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -14,7 +16,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Göz Konforu")]
 [assembly: AssemblyProduct("Göz Konforu")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 [assembly: AssemblyCompany("Berkay Çelik")]
 [assembly: AssemblyCopyright("© 2026 Berkay Çelik")]
 
@@ -158,7 +160,12 @@ namespace GozKonforu
         ToolStripMenuItem hatirlaticiOgesi;
         readonly System.Windows.Forms.Timer molaZamanlayici;
         const int MolaDakika = 20;
+        const int MolaSaniye = 20;
         bool hatirlatici = false;
+        bool molaSesi = true;
+        ToolStripMenuItem sesOgesi;
+        readonly System.Windows.Forms.Timer bitisZamanlayici;
+        SoundPlayer zil;
 
         int parlaklik = 100;
         Filtre filtre = Filtre.Normal;
@@ -178,6 +185,10 @@ namespace GozKonforu
             molaZamanlayici = new System.Windows.Forms.Timer();
             molaZamanlayici.Interval = MolaDakika * 60 * 1000;
             molaZamanlayici.Tick += MolaZamani;
+
+            bitisZamanlayici = new System.Windows.Forms.Timer();
+            bitisZamanlayici.Interval = MolaSaniye * 1000;
+            bitisZamanlayici.Tick += MolaBitti;
 
             Uygula();
             HatirlaticiyiAyarla();
@@ -233,6 +244,16 @@ namespace GozKonforu
                         "Her " + MolaDakika + " dakikada bir hatırlatacağım.", ToolTipIcon.Info);
             };
             m.Items.Add(hatirlaticiOgesi);
+
+            sesOgesi = new ToolStripMenuItem("     Mola bitince ses çal");
+            sesOgesi.Click += delegate
+            {
+                molaSesi = !molaSesi;
+                if (!molaSesi) bitisZamanlayici.Stop();
+                AyarlariKaydet();
+                if (molaSesi) ZilCal(); // Sesi tanıyın diye bir kez çalar.
+            };
+            m.Items.Add(sesOgesi);
 
             baslangicOgesi = new ToolStripMenuItem("Windows ile başlat");
             baslangicOgesi.Click += delegate { BaslangicaEkle(!BaslangictaMi()); MenuyuGuncelle(); };
@@ -299,6 +320,8 @@ namespace GozKonforu
             }
             baslangicOgesi.Checked = BaslangictaMi();
             hatirlaticiOgesi.Checked = hatirlatici;
+            sesOgesi.Checked = molaSesi;
+            sesOgesi.Enabled = hatirlatici;
         }
 
         // ---------- 20-20-20 hatırlatıcısı ----------
@@ -307,14 +330,73 @@ namespace GozKonforu
         {
             // Durdurup yeniden başlatmak sayacı sıfırlar.
             molaZamanlayici.Stop();
+            bitisZamanlayici.Stop();
             if (hatirlatici) molaZamanlayici.Start();
         }
 
         void MolaZamani(object sender, EventArgs e)
         {
             simge.ShowBalloonTip(8000, "Göz molası 👀",
-                "20 saniye boyunca en az 6 metre uzağa bak. Pencereden dışarısı idealdir.",
+                "20 saniye boyunca en az 6 metre uzağa bak. Pencereden dışarısı idealdir." +
+                (molaSesi ? "\nSüre bitince kısa bir sesle haber vereceğim." : ""),
                 ToolTipIcon.None);
+            if (molaSesi) { bitisZamanlayici.Stop(); bitisZamanlayici.Start(); }
+        }
+
+        void MolaBitti(object sender, EventArgs e)
+        {
+            bitisZamanlayici.Stop();
+            if (molaSesi && hatirlatici) ZilCal();
+        }
+
+        void ZilCal()
+        {
+            try
+            {
+                if (zil == null) zil = new SoundPlayer(ZilSesiUret());
+                zil.Play(); // Arka planda çalar, programı bekletmez.
+            }
+            catch { SystemSounds.Asterisk.Play(); }
+        }
+
+        // Dosya gerektirmeyen, bellekte üretilen yumuşak iki notalı çan sesi (La5 → Re6).
+        static MemoryStream ZilSesiUret()
+        {
+            const int ornek = 44100;
+            double[] notalar = { 880.0, 1174.66 };
+            const double notaSuresi = 0.45;
+            int notaOrnek = (int)(ornek * notaSuresi);
+            int toplam = notaOrnek * notalar.Length;
+            short[] veri = new short[toplam];
+
+            for (int n = 0; n < notalar.Length; n++)
+            {
+                double f = notalar[n];
+                for (int i = 0; i < notaOrnek; i++)
+                {
+                    double t = (double)i / ornek;
+                    double giris = Math.Min(1.0, t / 0.01);   // tık sesini önleyen yumuşak başlangıç
+                    double sonum = Math.Exp(-t * 6.0);        // çan gibi sönümlenme
+                    double dalga = Math.Sin(2 * Math.PI * f * t)
+                                 + 0.25 * Math.Sin(2 * Math.PI * f * 2 * t); // hafif tını
+                    veri[n * notaOrnek + i] = (short)(dalga / 1.25 * giris * sonum * 0.30 * short.MaxValue);
+                }
+            }
+
+            var ms = new MemoryStream();
+            var w = new BinaryWriter(ms);
+            int veriBayt = toplam * 2;
+            w.Write(new char[] { 'R', 'I', 'F', 'F' }); w.Write(36 + veriBayt);
+            w.Write(new char[] { 'W', 'A', 'V', 'E' });
+            w.Write(new char[] { 'f', 'm', 't', ' ' }); w.Write(16);
+            w.Write((short)1); w.Write((short)1);          // PCM, mono
+            w.Write(ornek); w.Write(ornek * 2);             // örnek hızı, bayt/sn
+            w.Write((short)2); w.Write((short)16);          // blok hizası, bit
+            w.Write(new char[] { 'd', 'a', 't', 'a' }); w.Write(veriBayt);
+            foreach (short v in veri) w.Write(v);
+            w.Flush();
+            ms.Position = 0;
+            return ms;
         }
 
         void SimgeTiklandi(object sender, MouseEventArgs e)
@@ -417,6 +499,7 @@ namespace GozKonforu
                     if (Array.IndexOf(Seviyeler, p) >= 0) parlaklik = p;
                     filtre = (Filtre)Enum.Parse(typeof(Filtre), (string)k.GetValue("Filtre", "Normal"));
                     hatirlatici = Convert.ToInt32(k.GetValue("Hatirlatici", 0)) == 1;
+                    molaSesi = Convert.ToInt32(k.GetValue("MolaSesi", 1)) == 1;
                 }
                 catch { parlaklik = 100; filtre = Filtre.Normal; }
             }
@@ -431,6 +514,7 @@ namespace GozKonforu
                     k.SetValue("Parlaklik", parlaklik, RegistryValueKind.DWord);
                     k.SetValue("Filtre", filtre.ToString());
                     k.SetValue("Hatirlatici", hatirlatici ? 1 : 0, RegistryValueKind.DWord);
+                    k.SetValue("MolaSesi", molaSesi ? 1 : 0, RegistryValueKind.DWord);
                 }
             }
             catch { }
@@ -462,6 +546,7 @@ namespace GozKonforu
             if (e.Reason == SessionSwitchReason.SessionLock)
             {
                 molaZamanlayici.Stop(); // Bilgisayar başında değilken hatırlatma yok.
+                bitisZamanlayici.Stop();
             }
             else if (e.Reason == SessionSwitchReason.SessionUnlock ||
                 e.Reason == SessionSwitchReason.ConsoleConnect ||
@@ -476,7 +561,7 @@ namespace GozKonforu
 
         void GucDegisti(object s, PowerModeChangedEventArgs e)
         {
-            if (e.Mode == PowerModes.Suspend) molaZamanlayici.Stop();
+            if (e.Mode == PowerModes.Suspend) { molaZamanlayici.Stop(); bitisZamanlayici.Stop(); }
             else if (e.Mode == PowerModes.Resume) { Uygula(); HatirlaticiyiAyarla(); }
         }
 
@@ -487,6 +572,9 @@ namespace GozKonforu
             SystemEvents.PowerModeChanged -= GucDegisti;
             molaZamanlayici.Stop();
             molaZamanlayici.Dispose();
+            bitisZamanlayici.Stop();
+            bitisZamanlayici.Dispose();
+            if (zil != null) zil.Dispose();
             EfektiKaldir();
             simge.Visible = false;
             simge.Dispose();

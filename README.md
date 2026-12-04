@@ -6,7 +6,7 @@ Windows sistem tepsisinde (saatin yanında) duran, ekran parlaklığını ve ren
 
 - **Parlaklık:** %100, %80, %60, %40, %20
 - **Renk filtreleri:** Normal, Kâğıt, Sepya, Koyu mod, Renkleri ters çevir, Gri tonlama
-- **Göz molası hatırlatıcısı (20-20-20):** 20 dakikada bir bildirim gösterir. Menüden açılıp kapatılır; ekran kilitliyken susar.
+- **Göz molası hatırlatıcısı (20-20-20):** 20 dakikada bir bildirim gösterir, 20 saniye dolunca yumuşak bir çan sesiyle haber verir. Hatırlatıcı ve ses menüden ayrı ayrı açılıp kapatılır; ekran kilitliyken susar.
 - Windows ile birlikte başlar ve son ayarları hatırlar.
 - Sol ya da sağ tıkla açılan hızlı menü, simgede parlaklık ve filtre göstergesi.
 - Windows'un Magnification API'sini kullanır: ekranın üstüne pencere koymaz, neredeyse hiç kaynak harcamaz.
