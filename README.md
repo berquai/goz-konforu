@@ -45,4 +45,4 @@ Gereksinim: Windows 8/10/11, 64 bit.
 ## Hakkında
 
 Bu uygulama Berkay Çelik tarafından geliştirilmiş ücretsiz bir yazılımdır.
-İletişim: berkcel@gmail.com
+İletişim: info@berkaycelik.net

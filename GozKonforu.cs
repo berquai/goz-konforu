@@ -283,7 +283,7 @@ namespace GozKonforu
                 MessageBox.Show(
                     "Göz Konforu " + v.Major + "." + v.Minor + "\n\n" +
                     "Bu uygulama Berkay Çelik tarafından geliştirilmiş ücretsiz bir yazılımdır.\n\n" +
-                    "İletişim: berkcel@gmail.com",
+                    "İletişim: info@berkaycelik.net",
                     "Hakkında", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             finally { hakkindaAcik = false; }
