@@ -16,7 +16,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Göz Konforu")]
 [assembly: AssemblyProduct("Göz Konforu")]
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.3.1.0")]
 [assembly: AssemblyCompany("Berkay Çelik")]
 [assembly: AssemblyCopyright("© 2026 Berkay Çelik")]
 
@@ -359,28 +359,21 @@ namespace GozKonforu
             catch { SystemSounds.Asterisk.Play(); }
         }
 
-        // Dosya gerektirmeyen, bellekte üretilen yumuşak iki notalı çan sesi (La5 → Re6).
+        // Dosya gerektirmeyen, bellekte üretilen tek, kısa ve yumuşak bip (880 Hz, 0,15 sn).
         static MemoryStream ZilSesiUret()
         {
             const int ornek = 44100;
-            double[] notalar = { 880.0, 1174.66 };
-            const double notaSuresi = 0.45;
-            int notaOrnek = (int)(ornek * notaSuresi);
-            int toplam = notaOrnek * notalar.Length;
+            const double f = 880.0;
+            const double sure = 0.15;
+            const double kenar = 0.02; // başta ve sonda 20 ms yumuşak geçiş: "tık" sesi olmaz
+            int toplam = (int)(ornek * sure);
             short[] veri = new short[toplam];
 
-            for (int n = 0; n < notalar.Length; n++)
+            for (int i = 0; i < toplam; i++)
             {
-                double f = notalar[n];
-                for (int i = 0; i < notaOrnek; i++)
-                {
-                    double t = (double)i / ornek;
-                    double giris = Math.Min(1.0, t / 0.01);   // tık sesini önleyen yumuşak başlangıç
-                    double sonum = Math.Exp(-t * 6.0);        // çan gibi sönümlenme
-                    double dalga = Math.Sin(2 * Math.PI * f * t)
-                                 + 0.25 * Math.Sin(2 * Math.PI * f * 2 * t); // hafif tını
-                    veri[n * notaOrnek + i] = (short)(dalga / 1.25 * giris * sonum * 0.30 * short.MaxValue);
-                }
+                double t = (double)i / ornek;
+                double zarf = Math.Min(1.0, Math.Min(t / kenar, (sure - t) / kenar));
+                veri[i] = (short)(Math.Sin(2 * Math.PI * f * t) * zarf * 0.22 * short.MaxValue);
             }
 
             var ms = new MemoryStream();
