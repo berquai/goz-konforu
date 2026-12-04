@@ -11,7 +11,13 @@ Windows sistem tepsisinde (saatin yanında) duran, ekran parlaklığını ve ren
 - Sol ya da sağ tıkla açılan hızlı menü, simgede parlaklık ve filtre göstergesi.
 - Windows'un Magnification API'sini kullanır: ekranın üstüne pencere koymaz, neredeyse hiç kaynak harcamaz.
 
-## Kurulum
+## İndirme (hazır program)
+
+[Releases](https://github.com/berquai/goz-konforu/releases/latest) sayfasından `GozKonforu.exe` dosyasını indirin, kalıcı bir klasöre koyun ve çift tıklayın. Kurulum gerekmez.
+
+İlk açılışta Windows SmartScreen "tanınmayan uygulama" uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır** deyin. Program dijital olarak imzalı olmadığı için bu uyarı normaldir.
+
+## Kaynaktan derleme
 
 1. Bu depodaki dosyaları kalıcı bir klasöre indirin (örnek: `C:\Araçlar\GozKonforu`).
 2. `derle.bat` dosyasına çift tıklayın. Windows'un içindeki C# derleyicisi kullanılır, ek kurulum gerekmez.
@@ -23,6 +29,10 @@ Gereksinim: Windows 8/10/11, 64 bit.
 
 - Parlaklık yazılımla düşürülür; monitörün arka ışığı değişmez.
 - Windows'un kendi "Renk filtreleri" özelliği ya da Büyüteç ile aynı anda kullanılmamalıdır.
+
+## Lisans
+
+[MIT Lisansı](LICENSE) ile dağıtılır.
 
 ## Hakkında
 

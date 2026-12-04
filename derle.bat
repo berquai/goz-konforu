@@ -8,7 +8,7 @@ if not exist "%CSC%" (
   exit /b 1
 )
 taskkill /im GozKonforu.exe /f >nul 2>&1
-"%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /out:"%~dp0GozKonforu.exe" /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "%~dp0GozKonforu.cs"
+"%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:"%~dp0simge.ico" /out:"%~dp0GozKonforu.exe" /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "%~dp0GozKonforu.cs"
 if errorlevel 1 (
   echo.
   echo Derleme basarisiz.
