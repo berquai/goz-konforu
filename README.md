@@ -1,0 +1,30 @@
+# Göz Konforu
+
+Windows sistem tepsisinde (saatin yanında) duran, ekran parlaklığını ve renk filtresini tek tıkla değiştiren hafif bir araç.
+
+## Özellikler
+
+- **Parlaklık:** %100, %80, %60, %40, %20
+- **Renk filtreleri:** Normal, Kâğıt, Sepya, Koyu mod, Renkleri ters çevir, Gri tonlama
+- **Göz molası hatırlatıcısı (20-20-20):** 20 dakikada bir bildirim gösterir. Menüden açılıp kapatılır; ekran kilitliyken susar.
+- Windows ile birlikte başlar ve son ayarları hatırlar.
+- Sol ya da sağ tıkla açılan hızlı menü, simgede parlaklık ve filtre göstergesi.
+- Windows'un Magnification API'sini kullanır: ekranın üstüne pencere koymaz, neredeyse hiç kaynak harcamaz.
+
+## Kurulum
+
+1. Bu depodaki dosyaları kalıcı bir klasöre indirin (örnek: `C:\Araçlar\GozKonforu`).
+2. `derle.bat` dosyasına çift tıklayın. Windows'un içindeki C# derleyicisi kullanılır, ek kurulum gerekmez.
+3. Oluşan `GozKonforu.exe` kendiliğinden açılır.
+
+Gereksinim: Windows 8/10/11, 64 bit.
+
+## Bilinen sınırlar
+
+- Parlaklık yazılımla düşürülür; monitörün arka ışığı değişmez.
+- Windows'un kendi "Renk filtreleri" özelliği ya da Büyüteç ile aynı anda kullanılmamalıdır.
+
+## Hakkında
+
+Bu uygulama Berkay Çelik tarafından geliştirilmiş ücretsiz bir yazılımdır.
+İletişim: berkcel@gmail.com
