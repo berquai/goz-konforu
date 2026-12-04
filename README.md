@@ -32,6 +32,7 @@ Gereksinim: Windows 8/10/11, 64 bit.
 
 ## Sürüm geçmişi
 
+- **1.3.2:** İletişim adresi info@berkaycelik.net olarak güncellendi.
 - **1.3.1:** Mola sonu sesi tek, kısa ve yumuşak bir bip oldu.
 - **1.3:** 20 saniyelik mola bitince sesli uyarı; menüden açılıp kapatılır.
 - **1.2:** Hakkında penceresi, MIT lisansı, uygulama simgesi.

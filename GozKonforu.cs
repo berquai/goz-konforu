@@ -16,7 +16,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Göz Konforu")]
 [assembly: AssemblyProduct("Göz Konforu")]
-[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyVersion("1.3.2.0")]
 [assembly: AssemblyCompany("Berkay Çelik")]
 [assembly: AssemblyCopyright("© 2026 Berkay Çelik")]
 
