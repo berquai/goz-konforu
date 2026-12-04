@@ -30,6 +30,14 @@ Gereksinim: Windows 8/10/11, 64 bit.
 - Parlaklık yazılımla düşürülür; monitörün arka ışığı değişmez.
 - Windows'un kendi "Renk filtreleri" özelliği ya da Büyüteç ile aynı anda kullanılmamalıdır.
 
+## Sürüm geçmişi
+
+- **1.3.1:** Mola sonu sesi tek, kısa ve yumuşak bir bip oldu.
+- **1.3:** 20 saniyelik mola bitince sesli uyarı; menüden açılıp kapatılır.
+- **1.2:** Hakkında penceresi, MIT lisansı, uygulama simgesi.
+- **1.1:** Göz molası hatırlatıcısı (20-20-20).
+- **1.0:** Parlaklık seviyeleri ve renk filtreleri (Kâğıt, Sepya, Koyu mod, Ters çevir, Gri tonlama).
+
 ## Lisans
 
 [MIT Lisansı](LICENSE) ile dağıtılır.
